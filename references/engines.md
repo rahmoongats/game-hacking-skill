@@ -86,6 +86,7 @@ Camera: `Camera.main` static → `worldToCameraMatrix` and `projectionMatrix`, o
 Modules: `GameAssembly.dll` (native), `global-metadata.dat` (metadata). Il2CppDumper/Cpp2IL gives `dump.cs` with class fields and method RVAs.
 
 - Class statics: `Il2CppClass` + `static_fields` (pointer to the static block). Field offsets in the dump are relative to the object/static block.
+- Encrypted statics: some titles (e.g. Rust) encrypt static blocks and global pointers. `dump.cs` gives the field offset, but the value needs the decrypt routine located in `GameAssembly.dll` — budget a reversing step for that chain. The gchandle table (`il2cpp_gchandle_get_target`; slot = handle >> 1, stride 0x10) is a common external fallback when the static block is wrapped.
 - Instance offsets: from `dump.cs` (`// 0x18` comments) or `il2cpp_field_get_offset`.
 - Arrays: `Il2CppArray` length at `+0x18`, data at `+0x20` (verify per Unity version). `List<T>`: `_items` at `+0x10`, `_size` at `+0x18` (typical — verify in dump).
 - Transforms: `Component.transform` pointer → `Transform` methods `get_position`, `get_rotation`, or read the cached matrix. Bones: `SkinnedMeshRenderer.bones`, or humanoid bone transforms via Animator.
