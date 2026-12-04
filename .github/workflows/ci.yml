@@ -17,6 +17,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.10", "3.12"]
+        # macOS runners are scarce; 3.10 compatibility is covered on Linux
+        # and Windows, so only the newest interpreter runs on macOS.
+        exclude:
+          - os: macos-latest
+            python-version: "3.10"
 
     steps:
       - uses: actions/checkout@v7
