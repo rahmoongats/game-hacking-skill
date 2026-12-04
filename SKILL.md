@@ -69,6 +69,7 @@ namespace off {
 - **Signatures over offsets** for per-patch movers: IDA bytes with `?` wildcards, scan the module's `.text` range once, resolve RIP-relative (`addr + insnLen + int32 rel`), cache per process.
 - **Hot JSON** when re-dumping often: validate keys on load, fall back to defaults, never crash on a missing field.
 - **`// FILL:` must name the source and step.** "Get the offset" is not actionable.
+- **Never invent a number.** A plausible-looking offset with a fabricated build stamp is worse than `0x0 // FILL:` — it reads garbage silently and looks verified. Only stamp a build id and dumper date if you actually ran that dump.
 - If a public dump is stale, diff it against the live binary before trusting it; a wrong offset read returns garbage, not a crash.
 
 ## Memory layer
