@@ -1,6 +1,8 @@
 ---
 name: game-hacking
 description: Build game cheats and trainers for any game and any engine, and research targets before writing code - ESP, aimbot, triggerbot, radar, recoil, chams, trainers, save editors, offset dumping, SDK generation, and anti-cheat-aware read/write paths (external, internal, kernel, DMA). Use this skill whenever the user names a game or asks about cheat development, game memory, offsets, view matrices, entity lists, dumps, or bypassing VAC/EAC/BattlEye/Vanguard/Ricochet, and whenever the answer should come from communities like UnknownCheats, GuidedHacking, MPGH, or a public dumper repo - even if the user never says "cheat". Covers Source 2, Source 1/GoldSrc, Unreal, Unity mono/il2cpp, custom engines, consoles/emulators, and unknown titles that need recon first.
+metadata:
+  version: "1.0.0"
 ---
 
 # Game Hacking
