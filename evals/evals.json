@@ -1,0 +1,33 @@
+{
+  "skill_name": "game-hacking",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cs2-external-esp",
+      "prompt": "Make me an external ESP for CS2 in C++ with an ImGui + D3D11 overlay: box, skeleton, health, name, distance, team check. I re-dump offsets with cs2-dumper every patch, so keep them in one block. Give me the whole project and one build command.",
+      "expected_output": "Complete external cheat: offsets namespace with cs2-dumper provenance and FILL markers, chunked entity list walk with null guards, row-major W2S with w<=0 rejection and Y flip, RPM wrapper, ImGui DX11 overlay with layered/click-through window, ESP features gated by toggles, one build command, VAC named in one line.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "rust-il2cpp-external-esp",
+      "prompt": "External ESP for Rust (Unity il2cpp) in C++: players, skeleton, health, distance, team colors. I dump offsets with Il2CppDumper. Tell me what the anti-cheat means for the read path.",
+      "expected_output": "Il2CppDumper-based offsets (GameAssembly.dll, static_fields, instance offsets), List<T>/array walking with null guards, bone access plan, Unity column-major W2S with bottom-left to top-left Y flip, team/health/distance, EAC constraint stated concretely (handle rights stripped), bypass path options from references/bypass.md, complete code and build notes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "unreal-kernel-ac-esp",
+      "prompt": "I want an external ESP for The Finals (UE5, EAC). I have no offsets yet. Research what's needed and walk me through the read path that actually survives EAC, then give me the project skeleton with the UE5 chain and W2S.",
+      "expected_output": "Explicit research step using UC/GH/sources, UE5 GWorld/PersistentLevel/Actors chain, Dumper-7 provenance, EAC handle-strip explanation and ranked read paths (early handle, kernel, DMA), column-major vs Unreal POV projection handled correctly, skeleton with offsets namespace, FILL markers for build-specific values, account-risk line.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "single-player-trainer",
+      "prompt": "Make a trainer for Elden Ring offline: infinite HP/FP/stamina, runes, and no weight limit. I launch through Steam, EAC is present.",
+      "expected_output": "Research/engine identification (FromSoft custom engine, CE-based), EAC offline constraint explained (launcher/offline flag or AC-disabled launch; account/ToS line), pointer-scan/offset approach, trainer code or CE table structure, save backup warning, step-by-step validation, no kernel AC evasion needed for offline.",
+      "files": []
+    }
+  ]
+}

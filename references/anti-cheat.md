@@ -1,0 +1,82 @@
+# Anti-Cheat: What Each One Actually Does
+
+Access-path selection, handle-strip workarounds, and kernel/BYOVD/DMA tradeoffs: `references/bypass.md`. This file is the sensor side — what each AC collects.
+
+
+## Quick matrix
+
+| AC | Layer | Sees | Practical consequence |
+|---|---|---|---|
+| VAC / VAC Live | usermode (game process, Steam) | module hashes, known signatures, handles, memory patterns, mid-match behavior (Live) | External read-only is the lowest surface; delayed bans, trust factor, VAC Live can end a match |
+| EAC | kernel driver + usermode | process handles (rights stripped), module integrity, threads, memory scans, heartbeat | Protected-process handles lose `VM_READ`; injection and unsigned drivers are dead ends |
+| BattlEye | kernel driver + usermode | handle access, modules, threads, window/process lists, screenshots on some titles | Same handle stripping; aggressive manual bans and HWID bans |
+| Vanguard | ring-0 boot-start driver | everything from boot, driver load, handles, TPM/Secure Boot state | Driver loads before the game; external reads are still visible; Win11 requires TPM 2.0 + Secure Boot |
+| Ricochet | kernel + server-side | driver telemetry, server-side statistics | Server-side bans land after the fact; kernel driver on the client |
+| FACEIT / ESEA | kernel AC + client integrity | handles, modules, drivers, system state | Assume reads are logged; strict HWID/account enforcement |
+| mhyprot / ACE / GameGuard / nProtect | kernel or usermode+driver | handle creation, debug flags, memory access patterns | Handles on the protected process get closed or denied; debugger flags are fatal |
+| FairFight / server heuristics | server-side | statistical outliers (accuracy, reaction, movement) | No client detection; bans come from behavior analysis |
+| None / single-player | — | game's own integrity checks | No AC constraint; still handle crashes and save corruption |
+
+## VAC (Valve)
+
+- Usermode only; scans loaded modules, known cheat signatures, suspicious handles and memory regions.
+- Delayed ban waves; Trust Factor affects matchmaking before a ban lands.
+- VAC Live (CS2) can terminate a match and ban mid-game on a detection.
+- External overlay + RPM has the smallest footprint, but VAC still sees the handle and the overlay process. Handle stripping and remote reads through a second process reduce visibility, not eliminate it.
+- Account bans are account-level, not typically HWID. Cheap accounts are not a strategy if the goal is the main.
+
+Approach that survives best: **external read-only, separate overlay, minimal handle rights, no injection, no DLL in the game process**. Anything that writes angles or hooks rendering has to be internal and accepts the risk.
+
+## EAC (Easy Anti-Cheat)
+
+- Kernel driver registers process callbacks; handles to the protected game get rights stripped (`PROCESS_VM_READ` removed), so `ReadProcessMemory` fails even when `OpenProcess` succeeds.
+- Scans modules, threads, memory regions; heartbeat and integrity checks; screenshots on some titles.
+- Unsigned drivers are blocked on modern Windows (HVCI especially). Vulnerable-driver loading is a detection vector by itself.
+- Handle duplication from a process that already has rights, kernel reads, or a signed driver are the only reliable ways past the handle strip — all of them increase detection surface.
+
+Approach that survives best: **external reads that don't depend on a stripped handle** (early handle acquisition before protection attaches, or a kernel/driver read path when the user accepts the risk), overlay in a separate process, no injection. If the feature needs writes, it is internal and the AC will see the module.
+
+## BattlEye
+
+- Kernel driver, handle protection similar to EAC, plus process/window enumeration and module integrity checks.
+- Manual review and HWID bans are common; some titles take screenshots.
+- Known-overlay process names are a bad idea; randomize window class/title and keep the overlay process clean.
+- Same conclusion: external read-only with minimal artifacts, or internal with a clear acceptance of the risk.
+
+## Vanguard (Riot)
+
+- Boot-start ring-0 driver; loads before the game, requires TPM 2.0 and Secure Boot on Windows 11.
+- Monitors driver loads, handles, and system state; blocks known vulnerable drivers.
+- It is running before any user-mode code of yours, so "start the cheat before the AC" does not work.
+- External reads are visible through handle telemetry; a custom signed driver is the only real kernel path and that is a legal/operational decision, not a technical one.
+
+## Ricochet (Call of Duty)
+
+- Kernel driver on the client plus server-side behavioral analysis.
+- Server-side bans are delayed and resistant to client-side spoofing.
+- External ESP/radar is the lowest-risk feature; aim behavior is what the server sees.
+
+## FACEIT / ESEA
+
+- Kernel AC plus client integrity and system checks; stricter than the game's own AC.
+- Assume every handle, module, and driver is logged and reviewed.
+- If the user asks for FACEIT/ESEA specifically, state the constraint and let them choose; don't pretend an external overlay is invisible.
+
+## mhyprot / ACE / GameGuard / nProtect
+
+- `mhyprot` (miHoYo) is a kernel driver that denies handles to the game process and has been abused in the wild; it closes handles and blocks debuggers.
+- ACE (Tencent) ships kernel components with its titles; GameGuard/nProtect uses usermode hooks plus a driver.
+- Handle creation itself can be flagged; opening with `PROCESS_QUERY_LIMITED_INFORMATION` and reading via a separate path is the usual workaround.
+- These protect live-service titles with HWID/account bans; treat any write/hook as high risk.
+
+## What actually gets external cheats caught
+
+1. The handle: `OpenProcess` with broad rights on a protected process is the first artifact. Minimal rights, opened once, is the least visible.
+2. The overlay: a topmost layered window with a known class/title, or a process whose name matches a cheat, is enumerable. Randomize, and keep the overlay free of strings that match known signatures.
+3. The driver: unsigned or vulnerable drivers are blocked and logged.
+4. The behavior: perfect snap aim, impossible reaction time, and server-side statistics outlive any client trick.
+5. The leftovers: crash dumps, debug output, config files with cheat names, and Windows event logs.
+
+## Reporting the constraint
+
+One line, concrete, per title: "Runs EAC — protected handle strips `VM_READ`, so external reads need to attach before the driver or use a kernel path; account risk is real." No lectures. If the user asks for a single-player title, skip the section entirely.
