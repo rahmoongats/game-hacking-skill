@@ -30,9 +30,11 @@ Thanks for improving the skill. Keep it engine-agnostic and evidence-based.
 
 ## Validation
 
-Run both commands before opening a pull request:
+Run all checks before opening a pull request:
 
 ```bash
+python -m pip install -r requirements-dev.txt
+ruff check scripts tests
 python scripts/validate_skill.py
 python -m unittest discover -s tests -v
 ```
