@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
-import validate_skill  # noqa: E402
+MODULE_PATH = ROOT / "scripts" / "validate_skill.py"
+SPEC = importlib.util.spec_from_file_location("validate_skill", MODULE_PATH)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError(f"cannot load {MODULE_PATH}")
+validate_skill = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(validate_skill)
 
 
 class SkillPackageTest(unittest.TestCase):
