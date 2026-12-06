@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly drift check: dependencies, actions, and runner images change
+    # without a push. Monday 06:17 UTC; offset avoids the top-of-hour load.
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
