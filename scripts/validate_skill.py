@@ -8,8 +8,6 @@ files, eval manifest, and repository metadata. The separate
 only.
 """
 
-from __future__ import annotations
-
 import json
 import re
 import sys
@@ -24,7 +22,6 @@ DESCRIPTION_LIMIT = 1024
 BODY_LINE_LIMIT = 500
 EVAL_FIELDS = ("id", "name", "prompt", "expected_output")
 EVAL_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 STUB_MARKER = re.compile(
     r"(?im)^\s*(?:#+|//+|/\*+|\*+|<!--)?\s*"
     r"(TODO|FIXME|TBD|XXX|WIP|PLACEHOLDER|STUB|coming soon)\b"
