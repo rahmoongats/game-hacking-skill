@@ -12,6 +12,10 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    ignore:
+      # pre-commit 4.7 requires Python >=3.11; this repo supports 3.10.
+      - dependency-name: "pre-commit"
+        versions: [">=4.7.0"]
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
