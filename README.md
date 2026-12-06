@@ -92,19 +92,18 @@ inventing a layout.
 
 ## Install
 
-Copy the folder into your agent's skills directory:
+Clone into your agent's skills directory:
 
 ```bash
-git clone https://github.com/rahmoongats/game-hacking-skill.git
 mkdir -p ~/.config/opencode/skills
-cp -r game-hacking-skill ~/.config/opencode/skills/game-hacking
+git clone https://github.com/rahmoongats/game-hacking-skill.git ~/.config/opencode/skills/game-hacking
 ```
 
 Windows:
 
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\skills" | Out-Null
-Copy-Item -Recurse game-hacking-skill "$env:USERPROFILE\.config\opencode\skills\game-hacking"
+git clone https://github.com/rahmoongats/game-hacking-skill.git "$env:USERPROFILE\.config\opencode\skills\game-hacking"
 ```
 
 Common locations:
@@ -117,6 +116,37 @@ Common locations:
 
 Keep the folder name `game-hacking` because it becomes the skill ID in
 OpenCode. The `name` and `description` in `SKILL.md` control the trigger.
+
+### Update / Uninstall
+
+The install is a normal Git clone, so update it in place. Use the path you
+installed to; the commands below use the OpenCode primary path.
+
+```bash
+git -C ~/.config/opencode/skills/game-hacking pull --ff-only
+```
+
+```powershell
+git -C "$env:USERPROFILE\.config\opencode\skills\game-hacking" pull --ff-only
+```
+
+If the directory has local edits, `pull --ff-only` refuses instead of merging;
+discard them or move them aside first. Restart the harness or reload skills
+after an update.
+
+Uninstall by removing the skill directory:
+
+```bash
+rm -rf ~/.config/opencode/skills/game-hacking
+```
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.config\opencode\skills\game-hacking"
+```
+
+For the compatibility path or Claude Code, substitute that skills directory.
+If you installed an older revision by copying the folder, remove that copy and
+reinstall with the clone command above before using `pull`.
 
 ## Usage
 
