@@ -180,14 +180,19 @@ game-hacking/
 ├── scripts/validate_offsets.py offsets/config example validator
 ├── scripts/run_evals.py        eval check, export, and harness runner
 ├── tests/                      unit tests for the package and the runner
+├── Makefile                    CI commands as validate/test/lint/evals/examples
 ├── pyproject.toml              ruff and mypy configuration
 ├── requirements-dev.txt        pinned validation and lint dependencies
 ├── .gitattributes              line-ending policy
 ├── .gitignore                  build, artifact, and local-config ignores
-├── .github/workflows/ci.yml    CI: validate, lint, and build on three OSes
-├── .github/dependabot.yml      weekly dependency updates
+├── .github/
+│   ├── workflows/ci.yml        CI: validate, lint, and build on three OSes
+│   ├── dependabot.yml          weekly dependency updates
+│   ├── ISSUE_TEMPLATE/         bug-report and feature-request forms
+│   └── pull_request_template.md
 ├── .pre-commit-config.yaml     formatting, YAML/JSON, and secret hooks
 ├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── LICENSE
@@ -206,6 +211,20 @@ python -m ruff check scripts tests
 python -m ruff format --check scripts tests
 pre-commit run --all-files
 ```
+
+The same CI commands are wrapped in `Makefile`. At minimum, run
+`make validate`; use the target that matches your change:
+
+```bash
+make validate   # compileall and both validators
+make test       # unittest suite
+make lint       # ruff, pre-commit, mypy
+make evals      # eval manifest dry-run
+make examples   # CMake build and ctest for examples/w2s
+```
+
+GNU Make is optional; without it, run the commands from the first block
+directly. The Makefile does not install dependencies.
 
 The validator checks:
 

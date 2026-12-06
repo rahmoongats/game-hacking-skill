@@ -48,6 +48,9 @@ Optional, if you have pre-commit installed:
 pre-commit run --all-files
 ```
 
+The `Makefile` wraps the same commands: `make validate`, `make test`,
+`make lint`, `make evals`, and `make examples`.
+
 ## Pull request checklist
 
 - [ ] `SKILL.md` frontmatter still has `name`, `description`, and a semver
