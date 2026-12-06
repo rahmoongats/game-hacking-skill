@@ -1,6 +1,7 @@
 # game-hacking
 
 [![CI](https://github.com/rahmoongats/game-hacking-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/rahmoongats/game-hacking-skill/actions/workflows/ci.yml)
+[![Release: unreleased](https://img.shields.io/badge/release-unreleased-orange)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/agent-skill-blue)](SKILL.md)
 
@@ -29,6 +30,7 @@ Everything else is driven by recon and research.
 - [Design principles](#design-principles)
 - [Troubleshooting](#troubleshooting)
 - [Versioning](#versioning)
+- [Changelog](CHANGELOG.md)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
@@ -332,7 +334,7 @@ in OpenCode or Claude Code.
 ## Versioning
 
 The skill follows semantic versioning in `SKILL.md` `metadata.version` and
-`CHANGELOG.md`:
+[`CHANGELOG.md`](CHANGELOG.md):
 
 - **Major** — workflow or contract changes that invalidate existing usage.
 - **Minor** — new references, engines, features, or sources.
