@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "features": {
+    "esp": true,
+    "aimbot": false,
+    "triggerbot": false
+  },
+  "hotkeys": {
+    "menu": "INSERT",
+    "panic": "END"
+  },
+  "menu": {
+    "tabs": ["ESP", "AIMBOT", "MISC", "CONFIG"],
+    "theme": "dark"
+  }
+}

@@ -1,0 +1,42 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Build output
+build/
+out/
+*.exe
+*.pdb
+*.obj
+*.ilk
+*.log
+
+# Local configs
+/config.json
+/offsets.local.json
+!examples/**/config*.json
+
+# Binary and archive artifacts
+*.dll
+*.sys
+*.lib
+*.exp
+*.o
+*.so
+*.dylib
+*.dmp
+*.etl
+*.zip
+*.7z
+*.bin
+*.img
+*.iso
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Eval output
+evals/results/

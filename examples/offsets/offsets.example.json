@@ -1,0 +1,23 @@
+{
+  "game": "Example Game",
+  "build": "example-build-0000",
+  "dumper": "ExampleDumper 1.0",
+  "date": "1970-01-01",
+  "module": "client.dll",
+  "offsets": {
+    "dwEntityList": "0x0",
+    "dwViewMatrix": "0x0"
+  },
+  "fill": [
+    {
+      "name": "dwEntityList",
+      "recipe": "FILL: run the dumper entity-list routine and record the symbol offset",
+      "source": "FILL: dumper repository, commit, and command"
+    },
+    {
+      "name": "dwViewMatrix",
+      "recipe": "FILL: run the dumper view-matrix routine and record the symbol offset",
+      "source": "FILL: dumper repository, commit, and command"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game-hacking offsets manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["game", "build", "dumper", "date", "module", "offsets", "fill"],
+  "properties": {
+    "game": {
+      "type": "string",
+      "minLength": 2
+    },
+    "build": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dumper": {
+      "type": "string",
+      "minLength": 2
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "module": {
+      "type": "string",
+      "minLength": 3
+    },
+    "offsets": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]+$"
+      }
+    },
+    "fill": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "recipe", "source"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipe": {
+            "type": "string",
+            "minLength": 5
+          },
+          "source": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  }
+}
