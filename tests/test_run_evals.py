@@ -65,7 +65,7 @@ class EvalRunnerTest(unittest.TestCase):
             write_manifest(
                 manifest,
                 [
-                    sample_eval(files=[]),
+                    sample_eval(notes=[]),
                     sample_eval(name="second", prompt="A second prompt long enough."),
                 ],
             )

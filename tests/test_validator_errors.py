@@ -387,11 +387,11 @@ class ValidatorErrorTest(unittest.TestCase):
 
     def test_eval_extra_field(self) -> None:
         manifest = json.loads((self.root / "evals" / "evals.json").read_text(encoding="utf-8"))
-        manifest["evals"][0]["files"] = []
+        manifest["evals"][0]["notes"] = []
         write_json(self.root / "evals" / "evals.json", manifest)
         errors = self.errors()
         self.assertTrue(
-            any("evals/evals.json" in error and "files" in error for error in errors),
+            any("evals/evals.json" in error and "notes" in error for error in errors),
             errors,
         )
 
