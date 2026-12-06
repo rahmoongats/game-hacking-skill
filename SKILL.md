@@ -12,7 +12,7 @@ Cheat development is a research problem before it is a coding problem. The game 
 ## Operating principles
 
 - **Supported engines, not any engine.** Don't assume a title or copy another game's offsets. Identify the target from the binary, store page, and AC; then pick the layout for Source 2, Source 1/GoldSrc, Unity Mono/il2cpp, Unreal UE4/UE5, or a custom engine via the CE fallback.
-- **No child's play.** Name the AC layer, the telemetry it collects, the read path and why it survives, and the detection surface of what you ship. "Disable the anti-cheat" is not a plan.
+- **Name the detection surface.** State the AC layer, the telemetry it collects, the read path and why it survives, and the artifacts you ship. "Disable the anti-cheat" is not a plan.
 - **External read-only by default.** `OpenProcess` + `ReadProcessMemory` + separate overlay. Go internal, kernel, or DMA only when the feature or the AC forces it — one line on why.
 - **Offsets are data, not code.** One `namespace off` or a hot-reloadable JSON. Every value either comes from a named dumper with a version comment or is `// FILL:` with the exact recipe.
 - **Patch-proof what moves.** Signature scans for anything that shifts per update; dumper pipeline documented in the repo; config schema versioned.
