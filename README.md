@@ -218,7 +218,7 @@ game-hacking/
 ├── .gitattributes              line-ending policy
 ├── .gitignore                  build, artifact, and local-config ignores
 ├── .github/
-│   ├── workflows/ci.yml        CI: validate, lint, and build on three OSes
+│   ├── workflows/ci.yml        CI: validate, lint, workflow lint, build, dependency review
 │   ├── dependabot.yml          weekly dependency updates
 │   ├── ISSUE_TEMPLATE/         bug-report and feature-request forms
 │   └── pull_request_template.md
@@ -275,7 +275,9 @@ The validator checks:
 
 CI runs the same commands on Python 3.12 on Ubuntu, Windows, and macOS, and
 Python 3.10 on Ubuntu and Windows, plus `ruff` checks and formatting,
-`pre-commit`, `mypy`, and a CMake build of the W2S example.
+`pre-commit`, `mypy`, and a CMake build of the W2S example. It also lints the
+workflow files with `actionlint` and `zizmor`, and runs a dependency review on
+pull requests.
 
 ### Running evals
 
