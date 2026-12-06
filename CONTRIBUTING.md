@@ -1,6 +1,7 @@
 # Contributing
 
 Thanks for improving the skill. Keep it engine-agnostic and evidence-based.
+This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Scope
 

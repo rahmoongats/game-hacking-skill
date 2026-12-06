@@ -293,7 +293,8 @@ The skill follows semantic versioning in `SKILL.md` `metadata.version` and
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Keep the skill engine-agnostic, mark
 build-specific values, cite the dumper or source for any offset, and run the
-validator and tests before opening a pull request.
+validator and tests before opening a pull request. Participation is governed by
+the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 

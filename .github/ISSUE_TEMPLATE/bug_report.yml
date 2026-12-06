@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a broken validator, script, example, or documentation error.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, live offsets, or game-specific values.
+        Report security issues through GitHub private vulnerability reporting,
+        not this public form.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness
+      description: OpenCode, Claude Code, plain chat, or none for a script-only bug.
+      placeholder: OpenCode
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Include the version and architecture.
+      placeholder: Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Failing command
+      description: Paste the exact command and the output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: I removed secrets, personal data, and live offsets.
+          required: true
