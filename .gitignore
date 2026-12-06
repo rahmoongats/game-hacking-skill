@@ -33,10 +33,35 @@ out/
 *.img
 *.iso
 
-# Python
+# Python and tool caches
 __pycache__/
 *.py[cod]
 .venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+.pypirc
+credentials.json
+credentials.yml
+credentials.yaml
 
 # Eval output
 evals/results/
