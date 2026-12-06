@@ -122,7 +122,7 @@ State the AC and the consequence in one line. For every kernel-AC target, includ
 
 ## UI
 
-More than ~3 toggles → tabbed ImGui (ESP / AIMBOT / MISC / CONFIG), draggable, collapsible, clickable only when open. Config persists to JSON with a schema version. Hotkeys for small tools.
+Use a tabbed ImGui menu when the feature set no longer fits one screen; group by ESP / AIMBOT / MISC / CONFIG. Draggable, collapsible, clickable only when open. Config persists to JSON with a schema version. Hotkeys for small tools.
 
 ## Verification
 
